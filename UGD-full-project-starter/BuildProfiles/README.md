@@ -8,7 +8,7 @@ package can be checked in without generated cache files.
 
 - Name: `DesktopDevelopment`
 - Platform: desktop standalone for the tutor/student machine
-- Scene: `RelicRunner`, created from `Assets/Scenes/README.md`
+- Scene: `RelicRunnerSample` from the Course menu, or the manually constructed `RelicRunner`
 - Output folder: `Builds/DesktopDevelopment`
 - Development build: enabled during class so console and debugging output stay visible
 - Compression/build optimization: default editor settings are acceptable for this course
@@ -16,7 +16,7 @@ package can be checked in without generated cache files.
 ## Verification
 
 1. Open this project with the editor version in `ProjectSettings/ProjectVersion.txt`.
-2. Create or confirm the `RelicRunner` scene.
+2. Open the sample or the completed manual scene. Put the selected scene first in the active build scene list.
 3. Create the `DesktopDevelopment` Build Profile.
 4. Build once locally after the scene can be played.
 5. Do not commit `Library/`, `Temp/`, `Logs/`, or `Builds/`.

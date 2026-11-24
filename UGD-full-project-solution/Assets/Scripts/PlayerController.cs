@@ -1,4 +1,7 @@
 using UnityEngine;
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+using UnityEngine.InputSystem;
+#endif
 
 [RequireComponent(typeof(Rigidbody2D))]
 public sealed class PlayerController : MonoBehaviour
@@ -13,7 +16,14 @@ public sealed class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        var horizontal = Input.GetAxisRaw("Horizontal");
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+        var keyboard = Keyboard.current;
+        bool right = keyboard != null && (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed);
+        bool left = keyboard != null && (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed);
+        float horizontal = (right ? 1f : 0f) - (left ? 1f : 0f);
+#else
+        float horizontal = Input.GetAxisRaw("Horizontal");
+#endif
         body.linearVelocity = new Vector2(horizontal * moveSpeed, body.linearVelocity.y);
     }
 }

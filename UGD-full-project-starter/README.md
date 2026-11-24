@@ -9,12 +9,10 @@ This is the starter full-project Unity baseline for Unity Game Development.
 ## Package Baseline
 
 - `com.unity.inputsystem` 1.14.0
-- `com.unity.test-framework` 1.5.2
+- `com.unity.test-framework` 1.6.0
 - `com.unity.ugui` 2.0.0
 
-The starter pins the Input System package but keeps the first movement script
-readable for students. `PlayerController` currently uses a simple horizontal
-axis polling path until students wire a full action map in the Unity editor.
+The player uses A/D or the arrow keys with either supported input backend. The action-map exercise adds bindings in the editor.
 
 ## Build Profile
 
@@ -23,14 +21,14 @@ profile is `DesktopDevelopment`, outputting to `Builds/DesktopDevelopment`.
 
 ## Scene construction
 
-Follow [the complete scene setup](SCENE_SETUP.md) before the first Play Mode session. It includes input settings, object and collider wiring, Start, whole-scene restart, role-specific coin targets and the distinction between component tests and scene acceptance.
+Choose **Course > Open Relic Runner Sample** to open an editable level with a player, five coins, a hazard, Start, score, and Restart. Follow [the scene guide](SCENE_SETUP.md) for the input setting, two routes to test, and the separate manual scene-building exercise.
 
 ## Verification
 
 1. Open this folder in Unity Hub with the pinned editor version.
 2. Run Edit Mode tests from `Assets/Tests/EditMode`.
 3. Run the Play Mode smoke test from `Assets/Tests/PlayMode`.
-4. Create or open the `RelicRunner` scene following `Assets/Scenes/README.md`.
+4. Play the sample through a win, restart, then take the hazard route.
 5. Build a desktop profile after the scene is playable.
 
 ## Asset Attribution

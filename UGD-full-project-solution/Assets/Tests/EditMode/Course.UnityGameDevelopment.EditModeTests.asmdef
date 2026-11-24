@@ -1,7 +1,9 @@
 {
     "name": "Course.UnityGameDevelopment.EditModeTests",
     "references": [
-        "Course.UnityGameDevelopment"
+        "Course.UnityGameDevelopment",
+        "Course.UnityGameDevelopment.Editor",
+        "UnityEngine.UI"
     ],
     "optionalUnityReferences": [
         "TestAssemblies"

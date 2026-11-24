@@ -53,7 +53,15 @@ for project in UGD-full-project-starter UGD-full-project-solution; do
   require_text "$project/Packages/manifest.json" "com.unity.test-framework"
   require_text "$project/Packages/manifest.json" "com.unity.ugui"
   require_text "$project/Packages/packages-lock.json" "1.14.0"
-  require_text "$project/Packages/packages-lock.json" "1.5.2"
+  require_text "$project/Packages/packages-lock.json" "1.6.0"
+  require_text "$project/ProjectSettings/ProjectVersion.txt" "c1aa84e375f6"
+  require_file "$project/Assets/Editor/RelicRunnerScene.cs"
+  require_file "$project/Assets/Scripts/SampleControls.cs"
+  require_file "$project/Assets/Tests/EditMode/RelicRunnerSceneTests.cs"
+  for asset in "$project"/Assets/{Scripts,Editor,Tests/EditMode,Tests/PlayMode}/*.{cs,asmdef}; do
+    [ ! -f "$asset" ] || require_file "$asset.meta"
+  done
+  python3 scripts/verify-unity-packages.py "$project/Packages"
   require_text "$project/README.md" "Package Baseline"
   require_text "$project/README.md" "Build Profile"
   require_text "$project/README.md" "Asset Attribution"

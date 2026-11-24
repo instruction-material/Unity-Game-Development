@@ -1,5 +1,8 @@
 {
     "name": "Course.UnityGameDevelopment",
-    "references": [],
+    "references": [
+        "Unity.InputSystem",
+        "UnityEngine.UI"
+    ],
     "autoReferenced": true
 }

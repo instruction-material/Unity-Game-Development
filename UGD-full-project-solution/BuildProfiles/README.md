@@ -8,7 +8,7 @@ package can be checked in without generated cache files.
 
 - Name: `DesktopDevelopment`
 - Platform: desktop standalone for the tutor/student machine
-- Scene: `RelicRunner`, created from `Assets/Scenes/README.md`
+- Scene: `RelicRunnerSample` from the Course menu, or the manually constructed `RelicRunner`
 - Output folder: `Builds/DesktopDevelopment`
 - Development build: enabled during review so console and debugging output stay visible
 - Compression/build optimization: default editor settings are acceptable for this course

@@ -1,0 +1,11 @@
+{
+    "name": "Course.UnityGameDevelopment.Editor",
+    "references": [
+        "Course.UnityGameDevelopment",
+        "UnityEngine.UI",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ]
+}

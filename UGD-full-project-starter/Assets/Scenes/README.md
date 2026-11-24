@@ -1,6 +1,6 @@
 # Scene Contract
 
-Create a scene named `RelicRunner` with:
+Open the example with **Course > Open Relic Runner Sample**. For the manual build in [the scene guide](../../SCENE_SETUP.md), create a scene named `RelicRunner` with:
 
 - A `GameManager` object.
 - A tagged `Player` object with `PlayerController`, `Rigidbody2D`, and `Collider2D`.

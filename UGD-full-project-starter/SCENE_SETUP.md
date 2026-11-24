@@ -1,12 +1,16 @@
 # RelicRunner scene setup
 
-The supplied project contains C# scripts and test sources. Build and save the scene described here before playing or exporting a desktop build.
+For a playable starting point, choose **Course > Open Relic Runner Sample** in the editor. The first use creates and saves an editable scene at `Assets/Scenes/RelicRunnerSample.unity` and enables it in the shared build scene list. Later uses open your saved version. Use the manual exercise below to build a separate scene with Canvas buttons.
 
 ## Open and verify the project
 
 Open one project root with Unity 6000.3.15f1. Let Package Manager restore its existing manifest and lock. Runtime scripts belong to the Course.UnityGameDevelopment assembly; Edit Mode and Play Mode tests belong to their separate test assemblies.
 
-The initial PlayerController uses UnityEngine.Input.GetAxisRaw("Horizontal"). Set Player > Other Settings > Active Input Handling to Both, then restart the editor if requested. A/D or the left/right arrows control horizontal motion. The installed Input System package supplies the later action-map exercise; Move, Jump and Pause actions are learner additions.
+A/D and the left/right arrows control horizontal motion. PlayerController uses the Horizontal axis when legacy input is active and the installed keyboard device when only the Input System is active. The sample chooses the EventSystem module when it creates the scene. If the active input backend changes later, use Input System UI Input Module for new-only input, or Standalone Input Module for legacy input. The manual Canvas exercise below uses the Both setting for its Standalone Input Module. The installed Input System package supplies the later action-map exercise; Move, Jump and Pause actions are learner additions.
+
+## Play the sample
+
+Press Play, click Start, and move right from the cyan player to collect yellow coins. Restart, click Start, and move left to reach the red hazard before collecting any coins. Check for Failed with score zero. Restart again and check for Ready, zero score, and all five coins. In a desktop Build Profile that overrides the shared scene list, add and enable the sample first to build it as the opening scene.
 
 ## Build one small 2D scene
 
@@ -15,7 +19,7 @@ The initial PlayerController uses UnityEngine.Input.GetAxisRaw("Horizontal"). Se
 3. Create an empty GameManager object and attach GameManager.
 4. Create a visible square Player at (-4, 0, 0), tag it Player, and add PlayerController, Rigidbody2D and BoxCollider2D. Set gravity scale to 0 and freeze Z rotation. A sprite or other self-created visible shape supplies the appearance.
 5. Make five visible coin objects at x=-2,-1,0,1,2 with y=0. Give each a BoxCollider2D with Is Trigger enabled and attach Collectible. Keep the Player's Rigidbody2D dynamic; coin objects do not need their own body.
-6. Make a visible hazard at (3.5, 0, 0), add a trigger BoxCollider2D and Hazard. The Player tag and 2D collider types must match the scripts' checks.
+6. Make a visible hazard at (-5.5, 0, 0), add a trigger BoxCollider2D and Hazard. The Player tag and 2D collider types must match the scripts' checks.
 7. Add a Canvas, EventSystem and UI Start button. Use a Standalone Input Module with the Both input setting. In the button's On Click list, drag the GameManager object and select GameManager.StartGame().
 8. Add a Restart button and create a scene-reload callback using the example below. Save the scene and include it in the desktop Build Profile scene list.
 
