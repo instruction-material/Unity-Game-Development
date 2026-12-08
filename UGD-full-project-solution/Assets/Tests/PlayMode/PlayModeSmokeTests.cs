@@ -36,7 +36,7 @@ public sealed class PlayModeSmokeTests
             Assert.That(coin.activeSelf, Is.False);
             Assert.That(manager.Score, Is.EqualTo(1));
 
-            coin.SendMessage("OnTriggerEnter2D", playerCollider);
+            coin.SendMessage("OnTriggerEnter2D", playerCollider, SendMessageOptions.DontRequireReceiver);
             Assert.That(manager.Score, Is.EqualTo(1));
         }
         finally

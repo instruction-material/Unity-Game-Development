@@ -13,14 +13,22 @@ public sealed class RelicRunnerSceneTests
     public void SavedSampleHasSeparateRoutesToCoinsAndHazard()
     {
         var previous = SceneManager.GetActiveScene();
+        bool replaceUntitled = string.IsNullOrEmpty(previous.path);
+        if (replaceUntitled)
+            Assert.That(previous.isDirty, Is.False, "Save the open untitled scene before running this test.");
+        var newMode = replaceUntitled ? NewSceneMode.Single : NewSceneMode.Additive;
+        var openMode = replaceUntitled ? OpenSceneMode.Single : OpenSceneMode.Additive;
         string path = "Assets/Scenes/Test-" + Guid.NewGuid().ToString("N") + ".unity";
         Scene sample = default;
         try
         {
-            sample = RelicRunnerScene.CreateSample(path, NewSceneMode.Additive);
-            Assert.Throws<System.IO.IOException>(() => RelicRunnerScene.CreateSample(path, NewSceneMode.Additive));
-            EditorSceneManager.CloseScene(sample, true);
-            sample = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+            sample = RelicRunnerScene.CreateSample(path, newMode);
+            Assert.Throws<System.IO.IOException>(() => RelicRunnerScene.CreateSample(path, newMode));
+            if (replaceUntitled)
+                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            else
+                EditorSceneManager.CloseScene(sample, true);
+            sample = EditorSceneManager.OpenScene(path, openMode);
             var roots = sample.GetRootGameObjects();
             var player = roots.Single(root => root.CompareTag("Player"));
             var coins = roots.Where(root => root.GetComponent<Collectible>() != null).ToArray();
@@ -46,8 +54,15 @@ public sealed class RelicRunnerSceneTests
         }
         finally
         {
-            if (sample.IsValid() && sample.isLoaded) EditorSceneManager.CloseScene(sample, true);
-            if (previous.IsValid() && previous.isLoaded) SceneManager.SetActiveScene(previous);
+            if (sample.IsValid() && sample.isLoaded)
+            {
+                if (replaceUntitled)
+                    EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                else
+                    EditorSceneManager.CloseScene(sample, true);
+            }
+            if (previous.IsValid() && previous.isLoaded)
+                SceneManager.SetActiveScene(previous);
             AssetDatabase.DeleteAsset(path);
         }
     }
